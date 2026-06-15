@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Device Intelligence & Security Auditor</title>
+    <style>
+        :root {
+            --bg-color: #0d0e15;
+            --card-bg: #161a23;
+            --accent-color: #00ffcc;
+            --text-color: #ffffff;
+            --text-muted: #8b949e;
+            --danger: #ff4a5a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: var(--accent-color);
+            margin-bottom: 5px;
+            font-size: 2rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid #222735;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: var(--accent-color);
+            border-bottom: 1px solid #222735;
+            padding-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .data-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .data-item .label {
+            color: var(--text-muted);
+        }
+
+        .data-item .value {
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .badge {
+            background: #238636;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+
+        .badge.alert {
+            background: var(--danger);
+        }
+
+        /* Camera Section */
+        .camera-box {
+            text-align: center;
+        }
+
+        video {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 8px;
+            background: #000;
+            margin-top: 10px;
+            display: none;
+            border: 2px solid var(--accent-color);
+        }
+
+        btn {
+            background-color: var(--accent-color);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        btn:hover {
+            background-color: #00cca3;
+            box-shadow: 0 0 10px rgba(0,255,204,0.5);
+        }
+
+        /* Fake Ad Element for AdBlock Detection */
+        .ad-zone {
+            position: absolute;
+            left: -9999px;
+            height: 1px;
+            width: 1px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="ad-zone" id="adsense-tracker">&nbsp;</div>
+
+<div class="container">
+    <header>
+        <h1>Device Intelligence & Security Auditor</h1>
+        <p>Yeh tool aapko dikhata hai ke aapka browser websites ko kya kya data share karta hai.</p>
+    </header>
+
+    <div class="grid">
+        <div class="card">
+            <h3>🌐 Network & IP Info</h3>
+            <div class="data-item">
+                <span class="label">IP Address:</span>
+                <span class="value" id="ip">Loading...</span>
+            </div>
+            <div class="data-item">
+                <span class="label">Location (City):</span>
+                <span class="value" id="city">Loading...</span>
+            </div>
+            <div class="data-item">
+                <span class="label">Country:</span>
+                <span class="value" id="country">Loading...</span>
+            </div>
+            <div class="data-item">
+                <span class="label">Internet Provider (ISP):</span>
+                <span class="value" id="isp">Loading...</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>📱 Device & Hardware</h3>
+            <div class="data-item">
+                <span class="label">Operating System:</span>
+                <span class="value" id="os">Loading...</span>
+            </div>
+            <div class="data-item">
+                <span class="label">Browser Name:</span>
+                <span class="value" id="browser">Loading...</span>
+            </div>
+            <div class="data-item">
+                <span class="label">Screen Resolution:</span>
+                <span class="value" id="screen">Loading...</span>
+            </div>
+            <div class="data-item">
+                <span class="label">Device Battery:</span>
+                <span class="value" id="battery">Loading...</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🛡️ Privacy & Security</h3>
+            <div class="data-item">
+                <span class="label">Ad-Blocker Status:</span>
+                <span class="value" id="adblock">Checking...</span>
+            </div>
+            <div class="data-item">
+                <span class="label">Cookies Enabled:</span>
+                <span class="value" id="cookies">Checking...</span>
+            </div>
+            <div class="data-item">
+                <span class="label">Language:</span>
+                <span class="value" id="lang">Checking...</span>
+            </div>
+            <div class="data-item">
+                <span class="label">Online Status:</span>
+                <span class="value" id="online">Checking...</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card camera-box">
+        <h3>📷 Media Devices Hardware Test</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">
+            Browser Security Rule: Jab tak aap khud niche button par click kar ke "Allow" nahi karenge, tab tak camera start nahi ho sakta.
+        </p>
+        <button id="start-cam-btn" onclick="startCamera()">Test Front Camera</button>
+        <br>
+        <video id="video-feed" autoplay playsinline></video>
+    </div>
+</div>
+
+<script>
+    // === 1. IP & NETWORK FETCHING ===
+    fetch('https://ipapi.co/json/')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('ip').innerText = data.ip || "Not Found";
+            document.getElementById('city').innerText = data.city || "Unknown";
+            document.getElementById('country').innerText = data.country_name || "Unknown";
+            document.getElementById('isp').innerText = data.org || "Unknown";
+        })
+        .catch(err => {
+            document.getElementById('ip').innerText = "Blocked/Error";
+            document.getElementById('city').innerText = "N/A";
+            document.getElementById('country').innerText = "N/A";
+            document.getElementById('isp').innerText = "N/A";
+        });
+
+    // === 2. DEVICE & BROWSER DETECTION ===
+    // Simple OS detection
+    let platform = navigator.platform;
+    let os = "Unknown OS";
+    if (platform.includes("Win")) os = "Windows";
+    if (platform.includes("Mac")) os = "MacOS / iOS";
+    if (platform.includes("Linux")) os = "Linux / Android";
+    document.getElementById('os').innerText = os;
+
+    // Simple Browser Detection
+    let userAgent = navigator.userAgent;
+    let browser = "Unknown Browser";
+    if (userAgent.includes("Chrome")) browser = "Google Chrome";
+    if (userAgent.includes("Firefox")) browser = "Mozilla Firefox";
+    if (userAgent.includes("Safari") && !userAgent.includes("Chrome")) browser = "Apple Safari";
+    document.getElementById('browser').innerText = browser;
+
+    // Screen Size
+    document.getElementById('screen').innerText = `${window.screen.width} x ${window.screen.height}`;
+
+    // Battery Status API
+    if (navigator.getBattery) {
+        navigator.getBattery().then(function(battery) {
+            function updateBattery() {
+                let level = Math.round(battery.level * 100) + "%";
+                let charging = battery.charging ? " (Charging)" : " (Discharging)";
+                document.getElementById('battery').innerText = level + charging;
+            }
+            updateBattery();
+            battery.addEventListener('levelchange', updateBattery);
+            battery.addEventListener('chargingchange', updateBattery);
+        });
+    } else {
+        document.getElementById('battery').innerText = "Not Supported by Browser";
+    }
+
+    // === 3. SECURITY & PRIVACY CHECKS ===
+    // Cookies
+    document.getElementById('cookies').innerText = navigator.cookieEnabled ? "Enabled ✅" : "Disabled ❌";
+    
+    // Language
+    document.getElementById('lang').innerText = navigator.language;
+
+    // Online Status
+    document.getElementById('online').innerText = navigator.onLine ? "Online 🟢" : "Offline 🔴";
+
+    // Ad-Blocker Detection
+    setTimeout(() => {
+        let adZone = document.getElementById('adsense-tracker');
+        // Agar ad-zone ki height 0 ho jaye ya display none ho jaye toh matlab adblocker ne use block kiya hai
+        if (adZone === null || adZone.offsetHeight === 0) {
+            document.getElementById('adblock').innerHTML = "<span class='badge alert'>Detected (Active)</span>";
+        } else {
+            document.getElementById('adblock').innerHTML = "<span class='badge'>Not Active</span>";
+        }
+    }, 500);
+
+    // === 4. CAMERA ACCESS (PERMISSION BASED) ===
+    function startCamera() {
+        let video = document.getElementById('video-feed');
+        let btn = document.getElementById('start-cam-btn');
+
+        // Requesting permission
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(function(stream) {
+                video.style.display = "inline-block"; // Show video element
+                video.srcObject = stream;
+                btn.innerText = "Camera Active ✅";
+                btn.style.background = "#238636";
+                btn.disabled = true;
+            })
+            .catch(function(error) {
+                alert("Camera Permission Denied or Not Available!");
+                console.log("Error: ", error);
+            });
+    }
+</script>
+
+</body>
+  </html>
+      
